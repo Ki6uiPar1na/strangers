@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Hind Siliguri', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.glass {
+  background: rgba(26, 26, 51, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(168, 85, 247, 0.1);
+}
+
+.glass-light {
+  background: rgba(26, 26, 51, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.neon-glow {
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3), 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+.neon-purple-glow {
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.3), 0 0 20px rgba(168, 85, 247, 0.1);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #00d4ff, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.3) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.3);
+  border-radius: 4px;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.animate-pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #00d4ff;
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+.typing-dot {
+  animation: typingDot 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingDot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+
+/* ---- Mobile ---- */
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { overflow-x: hidden; overscroll-behavior-y: none; min-height: 100dvh; }
+button, a, input, select, textarea { touch-action: manipulation; }
+
+/* iOS Safari zooms the page when focusing inputs under 16px */
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
+/* Height that follows the on-screen keyboard (set from visualViewport in main.jsx) */
+.app-height { height: var(--app-height, 100dvh); max-height: var(--app-height, 100dvh); }
+.safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-x { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+
+/* ---- JKKNIU / Nazrul "Bidrohi Kabi" theme background ---- */
+body {
+  background-color: #12060a;
+  min-height: 100dvh;
+}
+
+/* rebel fire: crimson rising from below, gold sun glow top-right, deep night above */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 108%, rgba(220, 38, 38, 0.55), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 88% 6%, rgba(245, 158, 11, 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 6% 30%, rgba(190, 24, 93, 0.18), transparent 70%),
+    linear-gradient(180deg, #0b0710 0%, #1a0a10 55%, #2a0d10 100%);
+}
+
+/* faint Bengali watermark: university name and Nazrul's line */
+body::after {
+  content: 'আমি বিদ্রোহী রণক্লান্ত\A জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয়';
+  white-space: pre;
+  text-align: center;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  z-index: -1;
+  pointer-events: none;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 5.5vw, 4.5rem);
+  line-height: 1.5;
+  color: rgba(251, 191, 36, 0.05);
+  letter-spacing: 0.02em;
+}
+
+/* warm the glass panels to match */
+.glass {
+  background: rgba(40, 14, 20, 0.62);
+  border: 1px solid rgba(251, 191, 36, 0.12);
+}
+.glass-light {
+  background: rgba(40, 14, 20, 0.42);
+}
+.text-gradient {
+  background: linear-gradient(135deg, #fbbf24, #ef4444);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* status popup: drops in from the top, then the component removes it */
+@keyframes drop-in {
+  0% { opacity: 0; transform: translate(-50%, -140%); }
+  18% { opacity: 1; transform: translate(-50%, 0); }
+  82% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -140%); }
+}
+.animate-drop-in { animation: drop-in 2.2s ease-in-out forwards; }

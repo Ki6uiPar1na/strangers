@@ -1,0 +1,23 @@
+{
+  "name": "AnonChat JKKNIU",
+  "short_name": "AnonChat JKKNIU",
+  "description": "Anonymous Text Chat - Connect with strangers instantly",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#12060a",
+  "theme_color": "#12060a",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

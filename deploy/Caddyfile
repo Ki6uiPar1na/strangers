@@ -1,0 +1,6 @@
+# Caddy gets and renews the HTTPS certificate for $DOMAIN by itself.
+# It proxies everything (website, /api, and /socket.io websockets) to the Node app.
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy app:3001
+}
